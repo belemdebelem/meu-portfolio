@@ -82,8 +82,26 @@
   }
 
   const projects = {
+    lakehouse: {
+      kicker: "Projeto 01 · Engenharia de dados",
+      title: "Lakehouse financeiro em GCP",
+      subtitle:
+        "Um lakehouse batch demonstrativo, com dados sintéticos de crédito e pagamentos, que percorre ingestão, transformação, qualidade, CI e observabilidade em serviços gerenciados do Google Cloud.",
+      context:
+        "O projeto usa três CSVs sintéticos — clientes, contratos e parcelas — para mostrar um fluxo completo de engenharia de dados com execução sob demanda, infraestrutura como código e custo controlado.",
+      approach:
+        "O Python valida os arquivos e os envia ao Google Cloud Storage com checksum, metadados de lote e prevenção contra sobrescrita. A carga no BigQuery é idempotente: staging seguida de MERGE na Bronze. O dbt Core constrói os modelos Silver e Gold com incrementalidade, testes, contratos e lineage, enquanto um módulo de qualidade registra contagens por lote em ops.dq_results.",
+      highlights: [
+        "Terraform provisiona bucket, datasets, IAM, política de alerta e canal de e-mail; o acesso do GitHub Actions usa OIDC/Workload Identity Federation, sem chaves JSON.",
+        "O CI roda testes, compilação dbt, validação Terraform e scanners; o build manual gera documentação e lineage como artefato.",
+        "Logs estruturados no Cloud Logging e alerta de falha no Cloud Monitoring, com notificação por e-mail validada.",
+        "No lote documentado, 10 clientes, 13 contratos e 78 parcelas passaram sem diferenças observadas entre Bronze e Silver."
+      ],
+      tools: ["Python", "Google Cloud Storage", "BigQuery", "dbt Core", "Terraform", "GitHub Actions", "Cloud Logging", "Cloud Monitoring"],
+      repo: "https://github.com/belemdebelem/lakehouse-financeiro-gcp"
+    },
     crm: {
-      kicker: "Projeto 01 · Automação",
+      kicker: "Projeto 02 · Automação",
       title: "Automação de demandas CRM",
       subtitle:
         "Dois scripts em Python para transformar um relatório operacional do CRM em um Excel organizado e em e-mails de reiteração enviados em lote.",
@@ -100,7 +118,7 @@
       repo: "https://github.com/belemdebelem/automacao-demandas-crm"
     },
     pipeline: {
-      kicker: "Projeto 02 · ETL & cloud",
+      kicker: "Projeto 03 · ETL & cloud",
       title: "Pipeline de dados do Desenrola",
       subtitle:
         "Um pipeline ETL serverless de ponta a ponta para os dados públicos do Programa Desenrola, do CSV do Banco Central ao dashboard.",
@@ -118,7 +136,7 @@
       repo: "https://github.com/belemdebelem/pipeline-dados-desenrola-aws"
     },
     contratos: {
-      kicker: "Projeto 03 · Análise",
+      kicker: "Projeto 04 · Análise",
       title: "Contratos de TIC do TJ-PA",
       subtitle:
         "Uma análise dos contratos de tecnologia do Tribunal de Justiça do Pará em 2023 e 2024, com foco na concentração de fornecedores.",
@@ -135,7 +153,7 @@
       repo: "https://github.com/belemdebelem/analise-contratos-tic-tjpa"
     },
     transacoes: {
-      kicker: "Projeto 04 · Risco",
+      kicker: "Projeto 05 · Risco",
       title: "Transações financeiras suspeitas",
       subtitle:
         "Um projeto didático que combina geração de dados sintéticos, regras explicáveis de risco e uma arquitetura orientada a eventos na AWS.",
