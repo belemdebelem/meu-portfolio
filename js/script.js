@@ -169,6 +169,24 @@
       ],
       tools: ["Python", "AWS Lambda", "Amazon S3", "DynamoDB", "SNS", "CloudWatch"],
       repo: "https://github.com/belemdebelem/transacoes-financeiras-suspeitas"
+    },
+    laboratorio: {
+      kicker: "Projeto 06 · Aplicação web",
+      title: "Sistema de gestão laboratorial",
+      subtitle:
+        "Uma aplicação web em Django, inspirada no meu período de estágio no Museu Paraense Emílio Goeldi, para controlar o estoque e a movimentação de reagentes químicos entre o almoxarifado e as coordenações de pesquisa.",
+      context:
+        "O sistema cobre o fluxo de substâncias químicas de um laboratório: cadastro de reagentes, entradas em lote, saídas com baixa automática de estoque, filtros, busca e gestão de responsáveis técnicos. Todos os dados são fictícios e anonimizados.",
+      approach:
+        "A aplicação monolítica segue a arquitetura MVT do Django, com renderização no servidor e CSS puro. O lote de entrada é montado no navegador e enviado como JSON na finalização, e o back-end revalida tudo com formulários Django. As movimentações usam transaction.atomic() e select_for_update() para evitar gravações parciais e controlar a concorrência, consumindo primeiro os lotes com validade mais próxima.",
+      highlights: [
+        "Modelagem de dados e regras de negócio com Django ORM e banco MySQL ou MariaDB.",
+        "Entradas em lote com validação no navegador e no servidor e gravação em transação única.",
+        "Baixa automática de estoque com consumo prioritário por validade e bloqueio de saídas sem saldo.",
+        "16 testes automatizados cobrindo filtros, busca, ordenação, estoque, responsáveis e hash de senha."
+      ],
+      tools: ["Python", "Django", "MySQL", "MariaDB", "PyMySQL", "HTML5", "CSS3", "JavaScript"],
+      repo: "https://github.com/belemdebelem/sistema-gestao-laboratorial"
     }
   };
 
